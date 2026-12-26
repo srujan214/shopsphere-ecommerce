@@ -8,5 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;/* this import the 
 public interface UserRepository extends JpaRepository<User,Long>{/*it means UserRepository inherit
 the methods declared by the repository layer*/
 
-
+ boolean existsByEmail(String email);//boolean retuern true or false
+    //existByEmail : spring data JPA understand this method name and generate the database query
+    //string email : receives the email to check
+    //existsByEmail is derived query method provide by spring JPA
 }
