@@ -1,0 +1,27 @@
+package com.shopsphere.controller;//this class belong to this package
+
+import com.shopsphere.dto.RegisterRequest;
+import com.shopsphere.service.UserService;
+
+import org.springframework.web.bind.annotation.*;//this import allow you yse  all annotation
+
+@RestController//tells spring its controller class handle restAPIs
+@RequestMapping("/api/users")//define common URL path for all endpoints inside the controller
+
+public class UserController {//userController name of our class
+    private final UserService userService ;//userService datatype of the vriable userService
+
+ //constructor
+    public UserController(UserService userService){//spring sees that the constructor requires UserService object
+        this.userService = userService ;
+    }
+    @PostMapping("/register")//when someone send an HTTP request to /register under this controller base URL
+    //http://localhost:8080/api/user/register
+ //registration method
+    public String registerUser(@RequestBody RegisterRequest request){/*regiterUser is method name (@RequestBody : -
+                                                               tells spring to read the http request body*/
+        userService.registerUser(request);//this is where controller connects to the service layer
+        return "user registerd successfully";/*this send a text response to the client after the service call complete
+                                                  successfully*/
+    }
+}

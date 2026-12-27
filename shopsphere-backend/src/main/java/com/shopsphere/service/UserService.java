@@ -21,7 +21,7 @@ public class UserService {//initializing
         this.passwordEncoder = passwordEncoder;//hashes the password
     }
 //actual registration method
-    public void registrerUser(RegisterRequest request) {//other classes can access and void return nothing checkEmail is
+    public void registerUser(RegisterRequest request) {//other classes can access and void return nothing checkEmail is
         //method name and string email input it receives
  //check whether email exist //this exitByEmail declared in our user repository boolean //only implimantaion no return
         if (userRepository.existsByEmail(request.getEmail())) {//this call the repository method ,if email exist ,return true
