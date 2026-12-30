@@ -49,12 +49,24 @@ public class UserService {//initializing
     }
     //login logic
     public void loginUser(LoginRequest request) {
+        /*step1:
+        * get the email from the login request
+        * search for registered user in mysql
+        * if user doesn't exist thow an exception  */
+
         User user =userRepository.findByEmail(request.getEmail()).orElseThrow(() ->
          new RuntimeException("user not found "));
+        /* step 2 :
+        * first argument :password enterd during login
+        * second argument: BCrypt hash retrieved from MySql
+        * matches() check wheather they corresponds */
 
         boolean passwordsValid = passwordEncoder.matches(request.getPassword(), user.getPassword());
+        /* step3 :
+        * if pass is incorrect ,reject login*/
         if (!passwordsValid) {
             throw new RuntimeException("Invalid password");
+
         }
     }
 }

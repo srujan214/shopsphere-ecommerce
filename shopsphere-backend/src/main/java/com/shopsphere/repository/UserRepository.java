@@ -13,5 +13,7 @@ the methods declared by the repository layer*/
     //existByEmail : spring data JPA understand this method name and generate the database query
     //string email : receives the email to check
     //existsByEmail is derived query method provide by spring JPA
- Optional<User> findByEmail(String email);//
+
+ //used during login to retrieve the actual user object
+ Optional<User> findByEmail(String email);
 }

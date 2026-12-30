@@ -25,7 +25,7 @@ public class UserController {//userController name of our class
                                                   successfully*/
     }
 //
-    @PostMapping("/login")
+    @PostMapping("/login")//receive http request at /login
     public String loginuser(@RequestBody LoginRequest request){
         userService.loginUser(request);
         return "Login successful";
