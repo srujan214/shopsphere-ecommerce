@@ -24,5 +24,11 @@ public class UserController {//userController name of our class
         return "user registerd successfully";/*this send a text response to the client after the service call complete
                                                   successfully*/
     }
-
+//
+    @PostMapping("/login")
+    public String loginuser(@RequestBody LoginRequest request){
+        userService.loginUser(request);
+        return "Login successful";
+        //endpoin is POST http://localhost:8080/api/users/login
+    }
 }
