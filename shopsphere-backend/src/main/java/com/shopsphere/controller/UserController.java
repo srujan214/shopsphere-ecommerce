@@ -2,8 +2,8 @@ package com.shopsphere.controller;//this class belong to this package
 
 import com.shopsphere.dto.RegisterRequest;
 import com.shopsphere.service.UserService;
-
 import org.springframework.web.bind.annotation.*;//this import allow you yse  all annotation
+import com.shopsphere.dto.LoginRequest;
 
 @RestController//tells spring its controller class handle restAPIs
 @RequestMapping("/api/users")//define common URL path for all endpoints inside the controller
@@ -24,4 +24,5 @@ public class UserController {//userController name of our class
         return "user registerd successfully";/*this send a text response to the client after the service call complete
                                                   successfully*/
     }
+
 }

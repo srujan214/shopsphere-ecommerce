@@ -5,6 +5,9 @@ import com.shopsphere.repository.UserRepository;//connect to userrepository  so 
 import com.shopsphere.dto.RegisterRequest;
 import org.springframework.stereotype.Service;//library allow you to use the annotation like @service
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.shopsphere.dto.LoginRequest;//it will receive login method will receive login DTO
+
+import java.util.Optional;
 
 @Service//after annotation spring mark this class as  service class contain business logic
 
@@ -28,7 +31,7 @@ public class UserService {//initializing
             throw new RuntimeException("Email already exists");//exception handling if email alredy exist
 
         }
-        //create a new user object
+     //create a new user object
         User user = new User();//User is entity class imported from entity package
         //transfer data from dto to entity
         user.setName(request.getName());//retrive name from the dto
@@ -43,5 +46,15 @@ public class UserService {//initializing
 
 
 
+    }
+    //login logic
+    public void loginUser(LoginRequest request) {
+        User user =userRepository.findByEmail(request.getEmail()).orElseThrow(() ->
+         new RuntimeException("user not found "));
+
+        boolean passwordsValid = passwordEncoder.matches(request.getPassword(), user.getPassword());
+        if (!passwordsValid) {
+            throw new RuntimeException("Invalid password");
+        }
     }
 }
