@@ -1,4 +1,4 @@
-package com.shopsphere.config;//this class belong to config package
+package com.shopsphere.config;//this class belong to config package //this class is for hasjimg the password
 
 import org.springframework.context.annotation.Bean;//import the Bean annotation
 import org.springframework.context.annotation.Configuration;//import the configaration annotation

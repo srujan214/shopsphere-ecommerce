@@ -1,4 +1,4 @@
-package com.shopsphere.service;
+package com.shopsphere.service;//this class for jwt token generation
 
 import java.util.Date;
 import io.jsonwebtoken.Jwts;
