@@ -4,6 +4,7 @@ import com.shopsphere.dto.RegisterRequest;
 import com.shopsphere.service.UserService;
 import org.springframework.web.bind.annotation.*;//this import allow you yse  all annotation
 import com.shopsphere.dto.LoginRequest;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController//tells spring its controller class handle restAPIs
 @RequestMapping("/api/users")//define common URL path for all endpoints inside the controller
@@ -31,4 +32,9 @@ public class UserController {//userController name of our class
       return userService.loginUser(request);
         //endpoin is POST http://localhost:8080/api/users/login
     }
+    @GetMapping("/profile")
+    public String profile(){
+        return "you are authenticated!";
+    }
 }
+
