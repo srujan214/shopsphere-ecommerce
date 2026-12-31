@@ -6,7 +6,7 @@ import com.shopsphere.dto.RegisterRequest;
 import org.springframework.stereotype.Service;//library allow you to use the annotation like @service
 import org.springframework.security.crypto.password.PasswordEncoder;
 import com.shopsphere.dto.LoginRequest;//it will receive login method will receive login DTO
-
+import com.shopsphere.service.JwtService;//
 import java.util.Optional;
 
 @Service//after annotation spring mark this class as  service class contain business logic
@@ -15,13 +15,15 @@ import java.util.Optional;
 public class UserService {//initializing
     private final UserRepository userRepository;//userrepo is type like datatype and next userRepo is variable
     private final PasswordEncoder passwordEncoder;//added for  password hashing
+    private final JwtService jwtService;
 
-
-    //constructor (constructor do not have retun type) have 2 parameters
-    public UserService(UserRepository userRepository,PasswordEncoder passwordEncoder) {//constructor dependency  injection
+    //constructor (constructor do not have retun type) have( 2 +1 after jwt) parameters
+    public UserService(UserRepository userRepository,PasswordEncoder passwordEncoder,JwtService jwtService) {//constructor dependency  injection
                                                                                         //(same name as class
         this.userRepository = userRepository;//this.userrepo is instace variable ,right is constructor parameter
         this.passwordEncoder = passwordEncoder;//hashes the password
+        this.jwtService= jwtService;//constructor dependency injection
+        //left side is instace variable and right is parameter received from spring
     }
 //actual registration method
     public void registerUser(RegisterRequest request) {//other classes can access and void return nothing checkEmail is
@@ -48,7 +50,7 @@ public class UserService {//initializing
 
     }
     //login logic
-    public void loginUser(LoginRequest request) {
+    public String loginUser(LoginRequest request) {
         /*step1:
         * get the email from the login request
         * search for registered user in mysql
@@ -68,5 +70,8 @@ public class UserService {//initializing
             throw new RuntimeException("Invalid password");
 
         }
+        //step 4
+        //generate JWT token
+        return jwtService.generateToken(user.getEmail());//if klogin successful jwt generate the token and return to user
     }
 }

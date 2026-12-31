@@ -16,7 +16,7 @@ public class UserController {//userController name of our class
         this.userService = userService ;
     }
     @PostMapping("/register")//when someone send an HTTP request to /register under this controller base URL
-    //http://localhost:8080/api/user/register
+    //http://localhost:8080/api/users/register
  //registration method
     public String registerUser(@RequestBody RegisterRequest request){/*regiterUser is method name (@RequestBody : -
                                                                tells spring to read the http request body*/
@@ -27,8 +27,8 @@ public class UserController {//userController name of our class
 //
     @PostMapping("/login")//receive http request at /login
     public String loginuser(@RequestBody LoginRequest request){
-        userService.loginUser(request);
-        return "Login successful";
+
+      return userService.loginUser(request);
         //endpoin is POST http://localhost:8080/api/users/login
     }
 }
